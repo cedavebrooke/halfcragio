@@ -28,3 +28,28 @@ void detect_kaprekar_number() {
     bool kaprekar = right > 0 && left + right == n;
     (void)kaprekar;
 }
+
+void first_repeating_character() {
+    std::string s = "geeksforgeeks";
+    char repeated = '\0';
+    std::size_t position = std::string::npos;
+    for (std::size_t i = 0; i < s.size() && repeated == '\0'; ++i) {
+        for (std::size_t j = i + 1; j < s.size(); ++j) {
+            if (s[i] == s[j]) { repeated = s[i]; position = i; break; }
+        }
+    }
+    (void)repeated;
+    (void)position;
+}
+
+void fold_ones_complement_sum() {
+    std::vector<unsigned int> words = {0x1234u, 0xFFEEu, 0x9000u, 0x8001u, 0x0007u};
+    unsigned int sum = 0u;
+    for (unsigned int w : words) {
+        sum += w;
+        sum = (sum & 0xFFFFu) + (sum >> 16);
+    }
+    sum = (sum & 0xFFFFu) + (sum >> 16);
+    unsigned int result = sum & 0xFFFFu;
+    (void)result;
+}
