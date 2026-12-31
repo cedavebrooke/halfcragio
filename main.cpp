@@ -9,8 +9,6 @@ extern "C" void vivid_boulder();
 static void run_ops() {
     measure_largest_histogram_rectangle();
     detect_kaprekar_number();
-    first_repeating_character();
-    fold_ones_complement_sum();
 }
 
 int main() {
